@@ -1,0 +1,11 @@
+body{font-family: Arial, Helvetica, sans-serif; padding:20px;}
+.container{max-width:900px;margin:0 auto}
+.note-form input, .note-form textarea{display:block;width:100%;margin:6px 0;padding:8px}
+.notes{list-style:none;padding:0}
+.notes li{border:1px solid #ddd;padding:10px;margin:8px 0}
+.notes li.archived{background:#f9f9f9;opacity:0.9}
+.head{display:flex;justify-content:space-between;align-items:center}
+.tag{display:inline-block;background:#eef;padding:4px 8px;border-radius:12px;margin-right:6px}
+.category{display:inline-block;background:#efe;padding:4px 8px;border-radius:12px;margin-right:6px}
+.controls{display:flex;gap:8px;align-items:center;margin-bottom:12px}
+.actions button{margin-left:6px}
