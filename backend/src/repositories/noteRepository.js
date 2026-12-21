@@ -1,20 +1,24 @@
 const { Note, Tag, Category } = require('../models');
 
+// SQLite solo admite una escritura a la vez: crear en paralelo daba SQLITE_BUSY
+async function findOrCreateAll(Model, names) {
+  const items = [];
+  for (const name of names) {
+    const [item] = await Model.findOrCreate({ where: { name } });
+    items.push(item);
+  }
+  return items;
+}
+
 module.exports = {
   async create(noteData, tagNames = [], categoryNames = []) {
     const note = await Note.create(noteData);
     if (tagNames && tagNames.length) {
-      const tags = await Promise.all(tagNames.map(async name => {
-        const [tag] = await Tag.findOrCreate({ where: { name } });
-        return tag;
-      }));
+      const tags = await findOrCreateAll(Tag, tagNames);
       await note.setTags(tags);
     }
     if (categoryNames && categoryNames.length) {
-      const categories = await Promise.all(categoryNames.map(async name => {
-        const [category] = await Category.findOrCreate({ where: { name } });
-        return category;
-      }));
+      const categories = await findOrCreateAll(Category, categoryNames);
       await note.setCategories(categories);
     }
     return this.findById(note.id);
@@ -33,17 +37,11 @@ module.exports = {
     if (!note) return null;
     await note.update(data);
     if (Array.isArray(tagNames)) {
-      const tags = await Promise.all(tagNames.map(async name => {
-        const [tag] = await Tag.findOrCreate({ where: { name } });
-        return tag;
-      }));
+      const tags = await findOrCreateAll(Tag, tagNames);
       await note.setTags(tags);
     }
     if (Array.isArray(categoryNames)) {
-      const categories = await Promise.all(categoryNames.map(async name => {
-        const [category] = await Category.findOrCreate({ where: { name } });
-        return category;
-      }));
+      const categories = await findOrCreateAll(Category, categoryNames);
       await note.setCategories(categories);
     }
     return this.findById(id);
