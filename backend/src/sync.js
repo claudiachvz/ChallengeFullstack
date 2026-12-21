@@ -1,7 +1,8 @@
 const { sequelize } = require('./models');
 
 async function sync() {
-  await sequelize.sync({ alter: true });
+  // Sin alter: en SQLite, alter recrea las tablas intermedias y las rompe en cada arranque
+  await sequelize.sync();
   console.log('Database synchronized.');
   process.exit(0);
 }
